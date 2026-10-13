@@ -1,0 +1,52 @@
+<div
+  class="rounded-xl bg-white p-6 shadow-md transition-shadow hover:shadow-lg"
+>
+
+  <!-- Nom du projet -->
+  <h2 class="mb-2 text-xl font-bold text-gray-800">
+    {{ project().name }}
+  </h2>
+
+  <!-- Description -->
+  <p class="mb-4 text-sm text-gray-600">
+    {{ project().description }}
+  </p>
+
+  <!-- Statut -->
+  <div class="mb-4">
+
+    @if (project().status === 'En cours') {
+      <span class="rounded-full bg-blue-100 px-3 py-1 text-sm font-medium text-blue-700">
+        En cours
+      </span>
+    }
+
+    @if (project().status === 'Terminé') {
+      <span class="rounded-full bg-green-100 px-3 py-1 text-sm font-medium text-green-700">
+        Terminé
+      </span>
+    }
+
+    @if (project().status === 'En attente') {
+      <span class="rounded-full bg-yellow-100 px-3 py-1 text-sm font-medium text-yellow-700">
+        En attente
+      </span>
+    }
+
+  </div>
+
+  <!-- Tâches -->
+  <app-task-list
+    [tasks]="project().tasks">
+  </app-task-list>
+
+  <!-- Bouton -->
+  <button
+    (click)="selectProject()"
+    class="mt-5 w-full rounded-lg bg-blue-600 px-4 py-2
+           font-medium text-white hover:bg-blue-700"
+  >
+    Sélectionner
+  </button>
+
+</div>

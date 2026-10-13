@@ -1,0 +1,23 @@
+<div class="mb-6 flex gap-2">
+
+  <button
+    type="button"
+    (click)="selectView('task')"
+    [class.bg-blue-600]="activeView() === 'task'"
+    [class.text-white]="activeView() === 'task'"
+    class="rounded-lg border px-4 py-2"
+  >
+    Par tâche
+  </button>
+
+  <button
+    type="button"
+    (click)="selectView('user')"
+    [class.bg-blue-600]="activeView() === 'user'"
+    [class.text-white]="activeView() === 'user'"
+    class="rounded-lg border px-4 py-2"
+  >
+    Par user
+  </button>
+
+</div>

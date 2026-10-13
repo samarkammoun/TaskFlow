@@ -1,0 +1,24 @@
+<div class="space-y-4">
+
+  @for (group of groupedProjects(); track group.project.id) {
+    <section class="rounded-lg border border-gray-200 p-4">
+
+      <div class="mb-3 flex items-center justify-between">
+        <h3 class="font-semibold text-gray-800">
+          {{ group.project.name }}
+        </h3>
+
+        <span class="rounded-full bg-gray-100 px-3 py-1 text-sm">
+          {{ group.tasks.length }}
+          tâche(s)
+        </span>
+      </div>
+
+      <app-task-list
+        [tasks]="group.tasks"
+      />
+
+    </section>
+  }
+
+</div>
