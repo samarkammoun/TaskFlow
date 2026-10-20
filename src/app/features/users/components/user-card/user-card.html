@@ -4,12 +4,12 @@
 
   <!-- Nom de l'utilisateur -->
   <h2 class="mb-2 text-xl font-bold text-gray-800">
-    {{ user().name }}
+    {{ user().name | titlecase}}
   </h2>
 
   <!-- email -->
   <p class="mb-4 text-sm text-gray-600">
-    {{ user().email }}
+    {{ user().email | lowercase}}
   </p>
 
   <!-- role -->

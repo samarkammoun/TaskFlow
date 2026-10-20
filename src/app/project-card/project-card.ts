@@ -1,22 +1,52 @@
-import { Component, input , output} from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 import { Project } from '../features/projects/models/project.model';
 import { TaskList } from '../task-list/task-list';
+import { CurrencyPipe, DatePipe, DecimalPipe, KeyValuePipe, PercentPipe, SlicePipe, UpperCasePipe } from '@angular/common';
 
 @Component({
-  imports: [TaskList],
+  imports: [
+    TaskList,
+    UpperCasePipe,
+    DatePipe,
+    CurrencyPipe,
+    PercentPipe,
+    DecimalPipe,
+    SlicePipe,
+    KeyValuePipe,
+  ],
   selector: 'app-project-card',
   styleUrl: './project-card.css',
   templateUrl: './project-card.html',
 })
 export class ProjectCard {
-
   project = input.required<Project>();
 
   projectSelected = output<Project>();
 
+  completedRate = computed(() => {
+    const tasks = this.project().tasks;
+
+    return tasks.length > 0
+      ? tasks.filter((task) => task.status === 'Terminé').length / tasks.length
+      : 0;
+  });
+
+  averageCost = computed(() => {
+    const tasks = this.project().tasks;
+    return tasks.length > 0 ? this.project().budget / tasks.length : 0;
+  });
+
+  tasksByPriority = computed(() => {
+    const tasks = this.project().tasks;
+
+    return {
+      Basse: tasks.filter((task) => task.priority === 'Basse').length,
+      Moyenne: tasks.filter((task) => task.priority === 'Moyenne').length,
+      Haute: tasks.filter((task) => task.priority === 'Haute').length,
+    };
+  });
+
   selectProject(): void {
     this.projectSelected.emit(this.project());
   }
-
-
 }

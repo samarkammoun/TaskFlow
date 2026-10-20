@@ -7,9 +7,10 @@ import { UserService } from '../../../../core/services/user.service.ts';
 import { Project } from '../../../projects/models/project.model';
 import { UserProjectGroup } from '../user-project-group/user-project-group';
 import { EmptyState } from '../empty-state/empty-state';
+import { LowerCasePipe, TitleCasePipe } from '@angular/common';
 
 @Component({
-  imports: [UserProjectGroup, EmptyState],
+  imports: [UserProjectGroup, EmptyState, TitleCasePipe, LowerCasePipe],
   selector: 'app-user-card',
   styleUrl: './user-card.css',
   templateUrl: './user-card.html',

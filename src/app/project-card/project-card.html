@@ -4,12 +4,32 @@
 
   <!-- Nom du projet -->
   <h2 class="mb-2 text-xl font-bold text-gray-800">
-    {{ project().name }}
+    {{ project().name | uppercase}}
   </h2>
 
   <!-- Description -->
   <p class="mb-4 text-sm text-gray-600">
     {{ project().description }}
+  </p>
+
+  <!-- Date de début -->
+  <p class="mb-4 text-sm text-gray-600">
+    Date début : {{ project().startDate | date:'dd MMMM yyyy' }}
+  </p>
+
+  <!-- Budget moyen -->
+  <p class="mb-4 text-sm text-gray-600">
+    {{ project().budget | currency:'TND':'symbol':'1.2-2':'fr-TN' }}
+  </p>
+
+  <!-- Taux  de réalisation-->
+  <p class="mb-4 text-sm text-gray-600">
+    {{completedRate() | percent:'1.0-0' }}
+  </p>
+
+  <!-- Cout moyen-->
+  <p class="mb-4 text-sm text-gray-600">
+    {{averageCost() | number :'1.0-0' }}
   </p>
 
   <!-- Statut -->
@@ -35,9 +55,17 @@
 
   </div>
 
+  <ul>
+    @for (item of tasksByPriority() | keyvalue; track item.key) {
+      <li>
+        {{ item.key }} : {{ item.value }}
+      </li>
+    }
+  </ul>
+
   <!-- Tâches -->
   <app-task-list
-    [tasks]="project().tasks">
+    [tasks]="project().tasks | slice:0:3">
   </app-task-list>
 
   <!-- Bouton -->
@@ -45,7 +73,7 @@
     (click)="selectProject()"
     class="mt-5 w-full rounded-lg bg-blue-600 px-4 py-2
            font-medium text-white hover:bg-blue-700"
-  >
+    >
     Sélectionner
   </button>
 
