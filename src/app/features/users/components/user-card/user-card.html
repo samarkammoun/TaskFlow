@@ -3,9 +3,12 @@
 >
 
   <!-- Nom de l'utilisateur -->
-  <h2 class="mb-2 text-xl font-bold text-gray-800">
-    {{ user().name | titlecase}}
-  </h2>
+  <div
+    class="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold"
+    [ngStyle]="{ 'background-color': avatarColor }"
+  >
+    {{ user().name | initials }}
+  </div>
 
   <!-- email -->
   <p class="mb-4 text-sm text-gray-600">
@@ -19,15 +22,16 @@
 
   <!-- statut -->
 
-  @if (user().active) {
-    <span class="rounded-full bg-green-100 px-3 py-1 text-sm font-medium text-green-700">
-    Actif
+    <span
+      [ngClass]="{
+      'bg-green-100 text-green-800': user().active,
+      'bg-gray-100 text-gray-600': !user().active
+    }"
+      class="px-2 py-1 rounded-full text-sm"
+    >
+    {{ user().active ? 'Actif' : 'Inactif' }}
   </span>
-  } @else {
-    <span class="rounded-full bg-red-100 px-3 py-1 text-sm font-medium text-red-700">
-    Inactif
-  </span>
-  }
+
   <!-- Compteurs des tâches -->
   <div class="mt-6 grid grid-cols-3 gap-2 text-center">
 

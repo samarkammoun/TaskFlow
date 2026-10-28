@@ -1,7 +1,7 @@
 import { Component, computed, input, output } from '@angular/core';
 import { Project } from '../features/projects/models/project.model';
 import { TaskList } from '../task-list/task-list';
-import { CurrencyPipe, DatePipe, DecimalPipe, KeyValuePipe, PercentPipe, SlicePipe, UpperCasePipe } from '@angular/common';
+import { CurrencyPipe, DatePipe, DecimalPipe, KeyValuePipe, NgStyle, PercentPipe, SlicePipe, UpperCasePipe } from '@angular/common';
 
 @Component({
   imports: [
@@ -13,6 +13,7 @@ import { CurrencyPipe, DatePipe, DecimalPipe, KeyValuePipe, PercentPipe, SlicePi
     DecimalPipe,
     SlicePipe,
     KeyValuePipe,
+    NgStyle,
   ],
   selector: 'app-project-card',
   styleUrl: './project-card.css',
@@ -48,5 +49,16 @@ export class ProjectCard {
 
   selectProject(): void {
     this.projectSelected.emit(this.project());
+  }
+
+  get barColor(): string {
+    const rate = this.completedRate() * 100;
+    if (rate < 34) {
+      return '#ef4444';
+    }
+    if (rate <= 66) {
+      return '#f59e0b';
+    }
+    return '#22c55e';
   }
 }

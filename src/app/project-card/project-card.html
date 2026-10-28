@@ -1,3 +1,5 @@
+
+
 <div
   class="rounded-xl bg-white p-6 shadow-md transition-shadow hover:shadow-lg"
 >
@@ -6,6 +8,16 @@
   <h2 class="mb-2 text-xl font-bold text-gray-800">
     {{ project().name | uppercase}}
   </h2>
+
+  <div class="w-full bg-gray-200 rounded-full h-2">
+    <div
+      class="h-2 rounded-full"
+      [ngStyle]="{
+      'width': (completedRate() * 100) + '%',
+      'background-color': barColor
+    }"
+    ></div>
+  </div>
 
   <!-- Description -->
   <p class="mb-4 text-sm text-gray-600">
@@ -23,10 +35,15 @@
   </p>
 
   <!-- Taux  de réalisation-->
-  <p class="mb-4 text-sm text-gray-600">
-    {{completedRate() | percent:'1.0-0' }}
-  </p>
-
+  @if (project().tasks.length === 0) {
+    <p>Aucune tâche pour le moment</p>
+  } @else if (completedRate() === 1) {
+    <p>Projet terminé</p>
+  } @else if (completedRate() > 0) {
+    <p>En progression</p>
+  } @else {
+    <p>Pas encore démarré</p>
+  }
   <!-- Cout moyen-->
   <p class="mb-4 text-sm text-gray-600">
     {{averageCost() | number :'1.0-0' }}

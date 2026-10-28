@@ -3,7 +3,6 @@
   <h3 class="mb-3 text-lg font-semibold text-gray-700">
     Tâches
   </h3>
-
   @if (tasks().length === 0) {
 
     <p class="text-sm text-gray-500">
@@ -17,27 +16,50 @@
       @for (task of tasks(); track task.id) {
 
         <div
-          class="rounded-lg border-l-4 bg-gray-50 p-4 shadow-sm"
-          [class.border-red-500]="task.priority === 'Haute'"
-          [class.border-yellow-500]="task.priority === 'Moyenne'"
-          [class.border-green-500]="task.priority === 'Basse'"
-        >
-
+          appHighlight
+          appOverdue
+          [ngClass]="{
+            'border-green-500': task.status === 'Terminé',
+            'border-blue-500': task.status === 'En cours',
+            'border-gray-400': task.status !== 'Terminé' && task.status !== 'En cours'}"
+          class="border rounded-lg p-3">
           <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
 
             <span class="font-medium text-gray-800">
               {{ task.title }}
             </span>
 
-            <span class="text-sm text-gray-600">
-              Priorité : {{ task.priority }}
-            </span>
+            @switch (task.priority) {
+              @case ('Haute') {
+                <span>▲ Haute</span>
+              }
+              @case ('Moyenne') {
+                <span>● Moyenne</span>
+              }
+              @default {
+                <span>▼ Basse</span>
+              }
+            }
 
           </div>
 
-          <span class="text-sm text-gray-600">
-            Échéance : {{ task.dueDate ? (task.dueDate | date:'dd/MM/yyyy') : 'Aucune échéance' }}
-          </span>
+          @if (task.dueDate; as deadline) {
+            <p>
+              {{ deadline | date:'dd/MM/yyyy' }}
+              |
+              {{ deadline | deadline }}
+            </p>
+          } @else {
+            <p>Aucune échéance</p>
+          }
+
+          @if (task.description) {
+            <div class="relative">
+              <p [appTooltip]="task.description">
+                {{ task.description | truncate:40 }}
+              </p>
+            </div>
+          }
 
           <!-- Statut de la tâche -->
           <div class="mt-2">
@@ -69,5 +91,6 @@
     </div>
 
   }
+
 
 </div>
