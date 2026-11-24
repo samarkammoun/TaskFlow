@@ -1,21 +1,10 @@
 import { Component, input } from '@angular/core';
 import { Task } from '../features/projects/models/task.model';
-import { DatePipe, NgClass } from '@angular/common';
-import { TruncatePipe } from '../shared/pipes/truncate.pipe';
-import { DeadlinePipe } from '../shared/pipes/deadline.pipe';
-import { HighlightDirective } from '../shared/Directives/highlight.directive';
-import { OverdueDirective } from '../shared/Directives/overdue.directive';
-import { TooltipDirective } from '../shared/Directives/tooltip.directive';
+import { TaskItem } from '../features/projects/components/task-item/task-item';
 
 @Component({
   imports: [
-    DatePipe,
-    TruncatePipe,
-    DeadlinePipe,
-    NgClass,
-    HighlightDirective,
-    OverdueDirective,
-    TooltipDirective,
+    TaskItem,
   ],
   selector: 'app-task-list',
   styleUrl: './task-list.css',
@@ -23,4 +12,5 @@ import { TooltipDirective } from '../shared/Directives/tooltip.directive';
 })
 export class TaskList {
   tasks = input.required<Task[]>();
+  showAssignee = input(true);
 }

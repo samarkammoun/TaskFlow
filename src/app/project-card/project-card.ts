@@ -2,6 +2,8 @@ import { Component, computed, input, output } from '@angular/core';
 import { Project } from '../features/projects/models/project.model';
 import { TaskList } from '../task-list/task-list';
 import { CurrencyPipe, DatePipe, DecimalPipe, KeyValuePipe, NgStyle, PercentPipe, SlicePipe, UpperCasePipe } from '@angular/common';
+import { FavoritesService } from '../core/services/favorite.service';
+import { RecentProjectsService } from '../core/services/recentProject.service';
 
 @Component({
   imports: [
@@ -9,7 +11,6 @@ import { CurrencyPipe, DatePipe, DecimalPipe, KeyValuePipe, NgStyle, PercentPipe
     UpperCasePipe,
     DatePipe,
     CurrencyPipe,
-    PercentPipe,
     DecimalPipe,
     SlicePipe,
     KeyValuePipe,
@@ -20,6 +21,11 @@ import { CurrencyPipe, DatePipe, DecimalPipe, KeyValuePipe, NgStyle, PercentPipe
   templateUrl: './project-card.html',
 })
 export class ProjectCard {
+  constructor(
+    protected favoritesService: FavoritesService,
+    private recentProjectsService: RecentProjectsService,
+  ) {}
+
   project = input.required<Project>();
 
   projectSelected = output<Project>();
@@ -48,6 +54,7 @@ export class ProjectCard {
   });
 
   selectProject(): void {
+    this.recentProjectsService.addRecentProject(this.project());
     this.projectSelected.emit(this.project());
   }
 
@@ -60,5 +67,13 @@ export class ProjectCard {
       return '#f59e0b';
     }
     return '#22c55e';
+  }
+
+  toggleFavorite(projectId: number): void {
+    this.favoritesService.toggle(projectId);
+  }
+
+  isFavorite(projectId: number): boolean {
+    return this.favoritesService.isFavorite(projectId);
   }
 }

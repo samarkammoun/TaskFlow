@@ -1,7 +1,7 @@
 <div class="min-h-screen bg-gray-100 p-6">
 
   <div class="mx-auto max-w-6xl">
-
+    <p>ID du service : {{ projectService.id }}</p>
     <!-- Recherche -->
     <div>
       <input
@@ -16,7 +16,17 @@
     <!-- Liste des utilisateurs -->
     <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
 
-      @for (user of filteredUsers(); track user.id) {
+      @if (userService.loading()) {
+        <p>Chargement des utilisateurs...</p>
+      }
+
+      @if (userService.error()) {
+        <p>{{ userService.error() }}</p>
+      }
+
+      @if (!userService.loading() && !userService.error()) {
+
+        @for (user of filteredUsers(); track user.id) {
         <app-user-card
           [user]="user"
           [projects]="projects()"
@@ -26,6 +36,7 @@
         <app-empty-state
           message="Aucun utilisateur ne correspond à votre recherche."
         />
+      }
       }
 
     </div>

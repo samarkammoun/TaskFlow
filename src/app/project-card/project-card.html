@@ -4,6 +4,12 @@
   class="rounded-xl bg-white p-6 shadow-md transition-shadow hover:shadow-lg"
 >
 
+  <button
+    (click)="toggleFavorite(project().id)"
+  >
+    {{ isFavorite(project().id) ? '★' : '☆' }}
+  </button>
+
   <!-- Nom du projet -->
   <h2 class="mb-2 text-xl font-bold text-gray-800">
     {{ project().name | uppercase}}

@@ -1,0 +1,9 @@
+<div class="notifications">
+  @for (notification of this.notificationService.notifications(); track $index) {
+    <p>{{ notification }}</p>
+  }
+</div>
+
+<button (click)="this.notificationService.clearNotifications()">
+  Effacer les notifications
+</button>

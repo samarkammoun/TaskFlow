@@ -14,7 +14,6 @@ import { InitialsPipe } from '../../../../shared/pipes/initial.pipe';
   imports: [
     UserProjectGroup,
     EmptyState,
-    TitleCasePipe,
     LowerCasePipe,
     InitialsPipe,
     NgClass,

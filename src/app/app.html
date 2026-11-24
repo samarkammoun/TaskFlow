@@ -6,11 +6,19 @@
       (viewChange)="activeView.set($event)"
     />
 
+    <div class="app-layout">
+      <app-notification></app-notification>
+      <app-sidebar></app-sidebar>
+    </div>
+
     @if (activeView() === 'task') {
       <app-project-list/>
->    } @else {
+    } @else {
       <app-user-list />
     }
 
   </div>
+
 </div>
+
+

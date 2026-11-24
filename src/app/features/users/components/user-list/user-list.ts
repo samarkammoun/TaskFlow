@@ -1,14 +1,13 @@
-import { Component, computed, signal } from '@angular/core';
-import { UserService } from '../../../../core/services/user.service.ts';
-import { User } from '../../models/user.model';
-import { USERS } from '../../data/user.data';
+import { Component, computed, signal, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ProjectCard } from '../../../../project-card/project-card';
-import { UserCard } from '../user-card/user-card';
-import { UserProjectGroup } from '../user-project-group/user-project-group';
-import { Project } from '../../../projects/models/project.model';
+
 import { ProjectService } from '../../../../core/services/project.service';
+import { User } from '../../models/user.model';
+
+import { UserCard } from '../user-card/user-card';
 import { EmptyState } from '../empty-state/empty-state';
+import { UserService } from '../../../../core/services/user.service.ts';
+import { Project } from '../../../projects/models/project.model';
 
 @Component({
   imports: [FormsModule, UserCard, EmptyState],
@@ -16,29 +15,28 @@ import { EmptyState } from '../empty-state/empty-state';
   styleUrl: './user-list.css',
   templateUrl: './user-list.html',
 })
-export class UserList {
+export class UserList implements OnInit {
   constructor(
-    private userService: UserService,
-    private projectService: ProjectService,
-  ) {
-    this.userService.getUsers().subscribe((users) => {
-      this.users.set(users);
-    });
+    protected userService: UserService,
+    protected projectService: ProjectService,
+  ) {}
 
-    this.projectService.getProjects().subscribe((projects) => {
-      this.projects.set(projects);
-    });
-  }
   users = signal<User[]>([]);
   projects = signal<Project[]>([]);
   searchTerm = signal('');
 
-  onUserSelected(user: User): void {
-    console.log(user);
+  ngOnInit(): void {
+    this.userService.loadUsers();
+    this.projectService.loadProjects();
   }
 
   filteredUsers = computed(() => {
     const search = this.searchTerm().toLowerCase();
+
     return this.users().filter((user) => user.name.toLowerCase().includes(search));
   });
+
+  onUserSelected(user: User): void {
+    console.log(user);
+  }
 }

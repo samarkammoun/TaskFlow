@@ -1,0 +1,7 @@
+<h3>Projets récents</h3>
+
+@for (project of recentProjectsService.recentProjects(); track project.id) {
+  <div>
+    {{ project.name }}
+  </div>
+}

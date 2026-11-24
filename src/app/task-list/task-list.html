@@ -14,78 +14,14 @@
     <div class="space-y-3">
 
       @for (task of tasks(); track task.id) {
-
-        <div
-          appHighlight
-          appOverdue
-          [ngClass]="{
-            'border-green-500': task.status === 'Terminé',
-            'border-blue-500': task.status === 'En cours',
-            'border-gray-400': task.status !== 'Terminé' && task.status !== 'En cours'}"
-          class="border rounded-lg p-3">
-          <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-
-            <span class="font-medium text-gray-800">
-              {{ task.title }}
-            </span>
-
-            @switch (task.priority) {
-              @case ('Haute') {
-                <span>▲ Haute</span>
-              }
-              @case ('Moyenne') {
-                <span>● Moyenne</span>
-              }
-              @default {
-                <span>▼ Basse</span>
-              }
-            }
-
-          </div>
-
-          @if (task.dueDate; as deadline) {
-            <p>
-              {{ deadline | date:'dd/MM/yyyy' }}
-              |
-              {{ deadline | deadline }}
-            </p>
-          } @else {
-            <p>Aucune échéance</p>
-          }
-
-          @if (task.description) {
-            <div class="relative">
-              <p [appTooltip]="task.description">
-                {{ task.description | truncate:40 }}
-              </p>
-            </div>
-          }
-
-          <!-- Statut de la tâche -->
-          <div class="mt-2">
-
-            @if (task.status === 'En attente') {
-              <span class="text-sm text-yellow-600">
-                En attente
-              </span>
-            }
-
-            @if (task.status === 'En cours') {
-              <span class="text-sm text-blue-600">
-                En cours
-              </span>
-            }
-
-            @if (task.status === 'Terminé') {
-              <span class="text-sm text-green-600">
-                Terminé
-              </span>
-            }
-
-          </div>
-
-        </div>
-
+        <app-task-item
+          [task]="task"
+          [showAssignee]="showAssignee()"
+        />
+      } @empty {
+        <p class="text-sm text-gray-500">
+          Aucune tâche
+        </p>
       }
 
     </div>
