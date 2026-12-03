@@ -1,0 +1,176 @@
+
+<div class="form-container">
+
+  <h2>
+    {{ projectToEdit() ? 'Modifier le projet' : 'Créer un projet' }}
+  </h2>
+
+  <form #projectForm="ngForm" (ngSubmit)="onSubmit(projectForm)">
+
+    <!-- Nom du projet -->
+    <div class="form-group">
+
+      <label for="name">Nom du projet</label>
+
+      <input
+        id="name"
+        type="text"
+        name="name"
+        [(ngModel)]="project.name"
+        required
+        minlength="3"
+        #name="ngModel"
+      />
+
+      @if (name.invalid && (name.touched || name.dirty)) {
+
+        @if (name.errors?.['required']) {
+          <p class="error">
+            Le nom du projet est obligatoire.
+          </p>
+        }
+
+        @if (name.errors?.['minlength']) {
+          <p class="error">
+            Le nom doit contenir au moins 3 caractères.
+          </p>
+        }
+
+      }
+
+    </div>
+
+    <!-- Description -->
+    <div class="form-group">
+
+      <label for="description">Description</label>
+
+      <textarea
+        id="description"
+        name="description"
+        [(ngModel)]="project.description"
+        required
+        minlength="10"
+        rows="4"
+        #description="ngModel"
+      ></textarea>
+
+      @if (
+        description.invalid &&
+        (description.touched || description.dirty)
+        ) {
+
+        @if (description.errors?.['required']) {
+          <p class="error">
+            La description est obligatoire.
+          </p>
+        }
+
+        @if (description.errors?.['minlength']) {
+          <p class="error">
+            La description doit contenir au moins 10 caractères.
+          </p>
+        }
+
+      }
+
+    </div>
+
+    <!-- Statut -->
+    <div class="form-group">
+
+      <label for="status">Statut</label>
+
+      <select
+        id="status"
+        name="status"
+        [(ngModel)]="project.status"
+        required
+        #status="ngModel"
+      >
+
+        <option value="" disabled>Choisir un statut</option>
+        <option value="En attente">En attente</option>
+        <option value="En cours">En cours</option>
+        <option value="Terminé">Terminé</option>
+
+      </select>
+
+      @if (status.invalid && (status.touched || status.dirty)) {
+        <p class="error">
+          Le statut est obligatoire.
+        </p>
+      }
+
+    </div>
+
+    <!-- Date de début -->
+    <div class="form-group">
+
+      <label for="startDate">Date de début</label>
+
+      <input
+        id="startDate"
+        type="date"
+        name="startDate"
+        [(ngModel)]="project.startDate"
+        required
+        #startDate="ngModel"
+      />
+
+      @if (
+        startDate.invalid &&
+        (startDate.touched || startDate.dirty)
+        ) {
+        <p class="error">
+          La date de début est obligatoire.
+        </p>
+      }
+
+    </div>
+
+    <!-- Budget -->
+    <div class="form-group">
+
+      <label for="budget">Budget</label>
+
+      <input
+        id="budget"
+        type="number"
+        name="budget"
+        [(ngModel)]="project.budget"
+        required
+        min="0.01"
+        #budget="ngModel"
+      />
+
+      @if (budget.invalid && (budget.touched || budget.dirty)) {
+
+        @if (budget.errors?.['required']) {
+          <p class="error">
+            Le budget est obligatoire.
+          </p>
+        }
+
+        @if (budget.errors?.['min']) {
+          <p class="error">
+            Le budget doit être supérieur à 0.
+          </p>
+        }
+
+      }
+
+    </div>
+
+    <!-- Bouton Enregistrer -->
+    <button
+      type="submit"
+      class="submit-button"
+      [disabled]="projectForm.invalid"
+    >
+      {{ projectToEdit() ? 'Modifier le projet' : 'Ajouter le projet' }}
+    </button>
+
+  </form>
+
+</div>

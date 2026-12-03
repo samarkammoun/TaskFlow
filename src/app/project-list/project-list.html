@@ -1,6 +1,11 @@
 
 <div class="min-h-screen bg-gray-100 p-6">
 
+  <app-project-form
+    [projectToEdit]="selectedProject()"
+    (projectSubmitted)="handleProjectSubmit($event)"
+  ></app-project-form>
+
   <p>ID du service : {{ projectService.id }}</p>
   <div class="mx-auto max-w-6xl">
 
@@ -36,13 +41,14 @@
       @if (!projectService.loading() && !projectService.error()) {
 
         @for (project of filteredProjects(); track project.id) {
+          <app-project-card
+            [project]="project"
+          ></app-project-card>
 
-        <app-project-card
-          [project]="project"
-          (projectSelected)="onProjectSelected($event)">
-        </app-project-card>
-
-      }
+          <button (click)="onProjectSelected(project)">
+            Modifier
+          </button>
+        }
       }
 
     </div>
